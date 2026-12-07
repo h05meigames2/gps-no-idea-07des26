@@ -12,9 +12,9 @@ Entry for the [make.fun bounty "The GPS Has No Idea Where You Are"](https://make
 
 ## How it works
 
-`main.py` writes the one-liner — and nothing else — to `/output/entry.txt`, where the competition's judge reads it. It also prints the line to stdout. The program:
+`main.py` reads the one-liner from `entry.txt` — the single source of truth, never duplicated in the code — validates it, and writes it, and nothing else, to `/output/entry.txt`, where the competition's judge reads it. It also prints the line to stdout. The program:
 
-- keeps the line to a single line under 200 characters (checked before writing),
+- keeps the line to a single non-empty line under 200 characters (checked before writing, and verified by reading the output back),
 - creates `/output` if it does not exist,
 - needs no network, no API key and no input.
 
